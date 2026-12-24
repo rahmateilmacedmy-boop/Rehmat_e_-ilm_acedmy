@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rehmat-e-Ilm Academy</title>
+  <style>
+    :root {
+      --bg: #f6f8f6;
+      --surface: #ffffff;
+      --primary: #0f5132;
+      --primary-dark: #0a3622;
+      --accent: #c59b27;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #dce3dd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--primary-dark);
+      color: #fff;
+      border-bottom: 3px solid var(--accent);
+    }
+    .nav {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #eef5f0;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 64px 20px;
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .hero .tag {
+      display: inline-block;
+      background: rgba(197, 155, 39, 0.2);
+      border: 1px solid var(--accent);
+      color: #ffe9a8;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 12px;
+    }
+    .hero p {
+      color: #e2ede6;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #151515;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { filter: brightness(1.05); }
+
+    section {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 52px 20px;
+    }
+    h2 {
+      font-size: 1.6rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      max-width: 680px;
+    }
+    label { font-weight: 600; font-size: 0.92rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #c5d0c7;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .status {
+      font-size: 0.95rem;
+      color: var(--primary);
+      font-weight: 600;
+      min-height: 22px;
+    }
+
+    footer {
+      background: var(--primary-dark);
+      color: #dce8e0;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">Rehmat-e-Ilm Academy</div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#timings">Timings &amp; Fees</a>
+        <a href="#admission">Admission</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="max-width:none;">
+    <div class="hero-inner">
+      <div class="tag">Learn Deen, Spread Good</div>
+      <h1>Rehmat-e-Ilm Academy</h1>
+      <p>Structured, respectful, and easy-to-follow Arabic, Quran, and Islamic Studies classes for children and adults.</p>
+      <a class="btn" href="#admission">Apply for Admission</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p class="section-sub">Building strong foundations in recitation, understanding, and everyday Islamic values.</p>
+    <div class="card">
+      <p>Rehmat-e-Ilm Academy focuses on clear pronunciation, small-group attention, and practical character building. Update this paragraph with your exact teaching mode (Online / Offline / Hybrid) and founder note.</p>
+    </div>
+  </section>
+
+  <section id="courses">
+    <h2>Courses</h2>
+    <p class="section-sub">Core programs aligned with your academy tracks.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Arabic Language</h3>
+        <p>Reading, grammar basics, vocabulary, and everyday comprehension from beginner to intermediate.</p>
+      </div>
+      <div class="card">
+        <h3>Islamic Studies</h3>
+        <p>Aqeedah, Seerah, Fiqh essentials, daily duas, and adab taught in simple language.</p>
+      </div>
+      <div class="card">
+        <h3>Nazra &amp; Tajweed</h3>
+        <p>Proper Makharij, Tajweed rules, and fluent Quran recitation with individual feedback.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="timings">
+    <h2>Timings &amp; Fees</h2>
+    <p class="section-sub">Placeholder schedule—replace with your real batch timings and currency.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Batch</th>
+          <th>Days</th>
+          <th>Time (IST)</th>
+          <th>Monthly Fee</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Kids Foundation (Nazra)</td>
+          <td>Mon – Fri</td>
+          <td>5:00 PM – 6:00 PM</td>
+          <td>Update Fee</td>
+        </tr>
+        <tr>
+          <td>Arabic Basics</td>
+          <td>Tue, Thu, Sat</td>
+          <td>7:00 PM – 8:00 PM</td>
+          <td>Update Fee</td>
+        </tr>
+        <tr>
+          <td>Islamic Studies</td>
+          <td>Sat – Sun</td>
+          <td>10:00 AM – 11:30 AM</td>
+          <td>Update Fee</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="admission">
+    <h2>Admission Enquiry</h2>
+    <p class="section-sub">For live submissions without a backend, connect this form to a Google Form or Formspree link.</p>
+    <form id="admissionForm">
+      <div>
+        <label for="studentName">Student Name</label>
+        <input id="studentName" name="studentName" type="text" required placeholder="Enter full name" />
+      </div>
+      <div>
+        <label for="phone">Phone / WhatsApp Number</label>
+        <input id="phone" name="phone" type="tel" required placeholder="+91 XXXXX XXXXX" />
+      </div>
+      <div>
+        <label for="course">Select Course</label>
+        <select id="course" name="course">
+          <option>Arabic Language</option>
+          <option>Islamic Studies</option>
+          <option>Nazra &amp; Tajweed</option>
+        </select>
+      </div>
+      <div>
+        <label for="notes">Preferred Timing / Notes</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Evening batch, age group, etc."></textarea>
+      </div>
+      <button class="btn" type="submit">Submit Enquiry</button>
+      <div class="status" id="formStatus"></div>
+    </form>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>WhatsApp &amp; Phone</h3>
+        <p>Add your official number here</p>
+      </div>
+      <div class="card">
+        <h3>Email</h3>
+        <p>admissions@rehmat-e-ilm.example</p>
+      </div>
+      <div class="card">
+        <h3>Location / Mode</h3>
+        <p>Online Classes / Add City &amp; Landmark</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Rehmat-e-Ilm Academy. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("admissionForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value.trim();
+      document.getElementById("formStatus").textContent =
+        "Enquiry prepared for " + name + ". Connect a Google Form/backend to save responses.";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
