@@ -6,333 +6,150 @@
   <title>Rehmat-e-Ilm Academy</title>
   <style>
     :root {
-      --bg: #f6f8f6;
-      --surface: #ffffff;
-      --primary: #0f5132;
-      --primary-dark: #0a3622;
-      --accent: #c59b27;
-      --text: #1f2933;
-      --muted: #52606d;
-      --border: #dce3dd;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --border: #334155;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
-
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--primary-dark);
-      color: #fff;
-      border-bottom: 3px solid var(--accent);
-    }
-    .nav {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    .nav-links a {
-      color: #eef5f0;
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
-    .nav-links a:hover { color: var(--accent); }
-
-    .hero {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 64px 20px;
+      background: linear-gradient(135deg, #064e3b, #0f172a);
+      padding: 48px 20px;
       text-align: center;
+      border-bottom: 1px solid var(--border);
     }
-    .hero-inner {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    .hero .tag {
-      display: inline-block;
-      background: rgba(197, 155, 39, 0.2);
-      border: 1px solid var(--accent);
-      color: #ffe9a8;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      margin-bottom: 14px;
-    }
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      margin-bottom: 12px;
-    }
-    .hero p {
-      color: #e2ede6;
-      font-size: 1.05rem;
-      margin-bottom: 24px;
-    }
+    header h1 { font-size: 2rem; margin-bottom: 8px; }
+    header p { color: var(--muted); max-width: 600px; margin: 0 auto 20px; }
     .btn {
       display: inline-block;
       background: var(--accent);
-      color: #151515;
+      color: #052e16;
       font-weight: 700;
       text-decoration: none;
-      padding: 12px 24px;
+      padding: 12px 22px;
       border-radius: 8px;
-      border: none;
-      cursor: pointer;
+      margin: 4px;
     }
-    .btn:hover { filter: brightness(1.05); }
-
-    section {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 52px 20px;
-    }
-    h2 {
-      font-size: 1.6rem;
-      color: var(--primary-dark);
-      margin-bottom: 10px;
-    }
-    .section-sub {
-      color: var(--muted);
-      margin-bottom: 24px;
-    }
-
+    .btn:hover { background: var(--accent-dark); color: #fff; }
+    .container { max-width: 980px; margin: 0 auto; padding: 36px 20px; }
+    h2 { font-size: 1.4rem; margin-bottom: 16px; color: #34d399; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
     }
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 22px;
+      padding: 20px;
     }
-    .card h3 {
-      color: var(--primary);
-      margin-bottom: 8px;
-      font-size: 1.15rem;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    th, td {
-      padding: 14px 16px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-    th {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 600;
-    }
-    tr:last-child td { border-bottom: none; }
-
-    form {
-      background: var(--surface);
+    .card h3 { margin-bottom: 8px; font-size: 1.15rem; }
+    .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 6px; }
+    .fee { font-size: 1.25rem; font-weight: 700; color: #6ee7b7; margin: 10px 0; }
+    .contact-box {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 24px;
-      display: grid;
-      gap: 14px;
-      max-width: 680px;
     }
-    label { font-weight: 600; font-size: 0.92rem; }
-    input, select, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #c5d0c7;
+    .contact-box p { margin-bottom: 6px; }
+    .socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+    .social-link {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 10px 16px;
       border-radius: 8px;
-      font-size: 1rem;
-      font-family: inherit;
+      background: #0f172a;
     }
-    .status {
-      font-size: 0.95rem;
-      color: var(--primary);
-      font-weight: 600;
-      min-height: 22px;
-    }
-
+    .social-link:hover { border-color: var(--accent); }
     footer {
-      background: var(--primary-dark);
-      color: #dce8e0;
       text-align: center;
-      padding: 24px 20px;
-      font-size: 0.92rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="nav">
-      <div class="brand">Rehmat-e-Ilm Academy</div>
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#courses">Courses</a>
-        <a href="#timings">Timings &amp; Fees</a>
-        <a href="#admission">Admission</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
+    <h1>Rehmat-e-Ilm Academy</h1>
+    <p>Quran, Tajweed, Hifz, Noorani Qaida, aur Deeniyat ki asaan aur reliable taleem.</p>
+    <a class="btn" href="#courses">Courses &amp; Fees</a>
+    <a class="btn" href="https://wa.me/919643780425" target="_blank" rel="noopener">WhatsApp Admission</a>
   </header>
 
-  <section class="hero" style="max-width:none;">
-    <div class="hero-inner">
-      <div class="tag">Learn Deen, Spread Good</div>
-      <h1>Rehmat-e-Ilm Academy</h1>
-      <p>Structured, respectful, and easy-to-follow Arabic, Quran, and Islamic Studies classes for children and adults.</p>
-      <a class="btn" href="#admission">Apply for Admission</a>
-    </div>
-  </section>
+  <main class="container">
+    <section id="courses">
+      <h2>Courses, Fees &amp; Timings</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Nazra Quran</h3>
+          <p class="meta">Timing: 30 – 45 min per day</p>
+          <p class="fee">₹500 / month</p>
+          <p class="meta">Fluent Quran reading with proper pronunciation.</p>
+        </div>
 
-  <section id="about">
-    <h2>About Us</h2>
-    <p class="section-sub">Building strong foundations in recitation, understanding, and everyday Islamic values.</p>
-    <div class="card">
-      <p>Rehmat-e-Ilm Academy focuses on clear pronunciation, small-group attention, and practical character building. Update this paragraph with your exact teaching mode (Online / Offline / Hybrid) and founder note.</p>
-    </div>
-  </section>
+        <div class="card">
+          <h3>Hifz Quran</h3>
+          <p class="meta">Timing: 30 – 45 min per day</p>
+          <p class="fee">₹800 / month</p>
+          <p class="meta">Structured memorization and regular revision.</p>
+        </div>
 
-  <section id="courses">
-    <h2>Courses</h2>
-    <p class="section-sub">Core programs aligned with your academy tracks.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Arabic Language</h3>
-        <p>Reading, grammar basics, vocabulary, and everyday comprehension from beginner to intermediate.</p>
-      </div>
-      <div class="card">
-        <h3>Islamic Studies</h3>
-        <p>Aqeedah, Seerah, Fiqh essentials, daily duas, and adab taught in simple language.</p>
-      </div>
-      <div class="card">
-        <h3>Nazra &amp; Tajweed</h3>
-        <p>Proper Makharij, Tajweed rules, and fluent Quran recitation with individual feedback.</p>
-      </div>
-    </div>
-  </section>
+        <div class="card">
+          <h3>Tajweed</h3>
+          <p class="meta">Timing: 30 – 45 min per day</p>
+          <p class="fee">₹500 / month</p>
+          <p class="meta">Makharij and rules of Quran recitation.</p>
+        </div>
 
-  <section id="timings">
-    <h2>Timings &amp; Fees</h2>
-    <p class="section-sub">Placeholder schedule—replace with your real batch timings and currency.</p>
-    <table>
-      <thead>
-        <tr>
-          <th>Batch</th>
-          <th>Days</th>
-          <th>Time (IST)</th>
-          <th>Monthly Fee</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Kids Foundation (Nazra)</td>
-          <td>Mon – Fri</td>
-          <td>5:00 PM – 6:00 PM</td>
-          <td>Update Fee</td>
-        </tr>
-        <tr>
-          <td>Arabic Basics</td>
-          <td>Tue, Thu, Sat</td>
-          <td>7:00 PM – 8:00 PM</td>
-          <td>Update Fee</td>
-        </tr>
-        <tr>
-          <td>Islamic Studies</td>
-          <td>Sat – Sun</td>
-          <td>10:00 AM – 11:30 AM</td>
-          <td>Update Fee</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+        <div class="card">
+          <h3>Noorani Qaida</h3>
+          <p class="meta">Timing: 30 – 45 min per day</p>
+          <p class="fee">₹300 / month</p>
+          <p class="meta">Beginner foundation for Arabic letters and reading.</p>
+        </div>
 
-  <section id="admission">
-    <h2>Admission Enquiry</h2>
-    <p class="section-sub">For live submissions without a backend, connect this form to a Google Form or Formspree link.</p>
-    <form id="admissionForm">
-      <div>
-        <label for="studentName">Student Name</label>
-        <input id="studentName" name="studentName" type="text" required placeholder="Enter full name" />
+        <div class="card">
+          <h3>Deeniyat</h3>
+          <p class="meta">Timing: 30 – 45 min per day</p>
+          <p class="fee">₹700 / month</p>
+          <p class="meta">Essential Islamic teachings, duas, and manners.</p>
+        </div>
       </div>
-      <div>
-        <label for="phone">Phone / WhatsApp Number</label>
-        <input id="phone" name="phone" type="tel" required placeholder="+91 XXXXX XXXXX" />
-      </div>
-      <div>
-        <label for="course">Select Course</label>
-        <select id="course" name="course">
-          <option>Arabic Language</option>
-          <option>Islamic Studies</option>
-          <option>Nazra &amp; Tajweed</option>
-        </select>
-      </div>
-      <div>
-        <label for="notes">Preferred Timing / Notes</label>
-        <textarea id="notes" name="notes" rows="3" placeholder="Evening batch, age group, etc."></textarea>
-      </div>
-      <button class="btn" type="submit">Submit Enquiry</button>
-      <div class="status" id="formStatus"></div>
-    </form>
-  </section>
+    </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>WhatsApp &amp; Phone</h3>
-        <p>Add your official number here</p>
+    <section id="contact">
+      <h2>Contact &amp; Social Media</h2>
+      <div class="contact-box">
+        <p><strong>Phone / WhatsApp:</strong> +91 9643780425</p>
+        <p><strong>Email:</strong> admissions@rehmat-e-ilm.example</p>
+        <p><strong>Address:</strong> Your Street / Area, City</p>
+
+        <div class="socials">
+          <a class="social-link" href="https://www.instagram.com/your_instagram_handle/" target="_blank" rel="noopener">Instagram</a>
+          <a class="social-link" href="https://www.facebook.com/your_facebook_page/" target="_blank" rel="noopener">Facebook</a>
+          <a class="social-link" href="https://wa.me/919643780425" target="_blank" rel="noopener">WhatsApp Chat</a>
+        </div>
       </div>
-      <div class="card">
-        <h3>Email</h3>
-        <p>admissions@rehmat-e-ilm.example</p>
-      </div>
-      <div class="card">
-        <h3>Location / Mode</h3>
-        <p>Online Classes / Add City &amp; Landmark</p>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
-    © <span id="year"></span> Rehmat-e-Ilm Academy. All rights reserved.
+    © 2026 Rehmat-e-Ilm Academy. All rights reserved.
   </footer>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-    document.getElementById("admissionForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const name = document.getElementById("studentName").value.trim();
-      document.getElementById("formStatus").textContent =
-        "Enquiry prepared for " + name + ". Connect a Google Form/backend to save responses.";
-      this.reset();
-    });
-  </script>
 </body>
 </html>
